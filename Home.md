@@ -63,6 +63,8 @@ Con el modelo final en mano, se desarrolló una aplicación web sencilla para qu
 
 ### 2.6. Diagrama de flujo
 
+![ChatGPT Image 23 may 2025, 18_14_52](https://github.com/user-attachments/assets/bdd02cb6-658f-4327-aeef-d931210aac86)
+
 
 ## 3.Resultados
 
