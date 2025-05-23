@@ -43,7 +43,7 @@ La construcción del modelo se enfocó en maximizar la capacidad predictiva de l
 
 - A partir del modelo completo se extrajeron las importancias de cada predictor. Variables con importancias por debajo del percentil 50 % fueron descartadas en un segundo modelo, reduciendo así el conjunto de predictores a aquellos con mayor contribución al ajuste.
 
-- Con el subconjunto de variables seleccionadas, se reentrenó el bosque aleatorio ajustando nuevamente los hiperparámetros dentro de rangos más acotados, y validando de nuevo con cinco pliegues. Este modelo optimizado mostró un ligero descenso en complejidad (30–40 % menos de variables) sin pérdida significativa de desempeño: los valores de R² en validación pasaron de 0.78 (modelo completo) a 0.75 (modelo optimizado), mientras que el RMSE se mantuvo prácticamente intacto (Diaz-Kloch & Murray, 2024).
+- Con el subconjunto de variables seleccionadas, se reentrenó el bosque aleatorio ajustando nuevamente los hiperparámetros dentro de rangos más acotados, y validando de nuevo con cinco pliegues. 
 
 - El modelo optimizado se evaluó sobre el conjunto de validación independiente, calculando R², RMSE y MAE. Además, se analizó la dispersión de errores para asegurarse de que el modelo no estuviera sesgado hacia cierto rango de valores de diversidad de estratos. Este proceso garantizó un balance entre parsimony y precisión, siguiendo buenas prácticas descritas en aplicaciones a biomasa y diversidad estructural (Hernández-Martínez et al., 2025).
 
