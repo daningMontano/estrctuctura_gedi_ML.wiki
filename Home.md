@@ -68,6 +68,13 @@ Con el modelo final en mano, se desarrolló una aplicación web sencilla para qu
 
 ## 3.Resultados
 
+### 3.1. Análisis exploratorio
+
+### 3.2. Rendimiento del modelo
+
+### 3.3. Predicción con imagen satelital
+
+
 
 ## 4.Discusión
 
