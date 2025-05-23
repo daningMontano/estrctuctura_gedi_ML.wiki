@@ -70,19 +70,47 @@ Con el modelo final en mano, se desarrolló una aplicación web sencilla para qu
 
 ### 3.1. Análisis exploratorio
 
-El análisis de correlación muestra que no hay variables con una fuerte correlación positiva o negativa con las variables objetivo (N_estratos).
+El análisis de correlación muestra que no hay variables con una fuerte correlación positiva o negativa con las variables objetivo (N_efectivo_estratos). Con las variables que muestra una mayor correlación positiva son latitud y longitud, ambas con 0.35. Se muestra una mayor correlación negativa con la banda B11 y B12, con -0.39 y -0.41 respectivamente, estas últimas variables provenientes del satélite Sentinel 2. 
+
 ![corplot](https://github.com/user-attachments/assets/ed3ec0ae-4cea-4462-93bb-629194c7c36c)
 
+En cuanto a la dispersión observamos que las variables anteriormente mencionadas con las que mantienen una notoria relación no lineal con la variable objetivo N_efectivo_estratos. También se observa que en ciertas variables hay valores atípicos, los cuales derivan por errores de obtención de información del satélite, los cuales fueron removidos mediante filtros y con previa consulta técnica. 
 
 ![dispersion1](https://github.com/user-attachments/assets/0954ebc3-30dd-47fb-a4d2-8e55af9619ca)
 
-
+Una vez se elimino los valores detectados como atípicos/errores del sensor, se procedió a mostrar nuevamente el gráfico de dispersión. El cual claramente mejoró en algunas variables, pero las tendencias se mantienen. 
 
 ![dispersion2](https://github.com/user-attachments/assets/9c18aabe-4785-4de6-9efd-62a10a5439bc)
 
-
-
 ### 3.2. Rendimiento del modelo
+
+El modelo Random Forest usando la base de datos filtrada y todas las variables tuvo el siguiente rendimiento. 
+
+╔══════════════════════════╗
+║   Métricas del modelo    ║
+╠══════════════════════════╣
+║ R²   :    0.505        ║
+║ RMSE :    1.049        ║
+║ MAPE :    10.69 %     ║
+║ KGE  :    0.573        ║
+╚══════════════════════════╝
+
+El modelo explica el 50.5 % de la variabilidad observada (R²=0.505) con un error medio de 1.049 unidades (RMSE), mientras que sus predicciones se desvían en promedio un 10.69 % respecto al valor real (MAPE). Su eficiencia global, evaluada mediante el índice Kling–Gupta (KGE=0.573), indica una correlación sólida y un sesgo controlado, reflejando un desempeño moderado–bueno. Además se obtuvo la importancia de cada variable dentro del modelo 
+
+![image](https://github.com/user-attachments/assets/c7dd8110-658a-47da-9f17-005c55fd8677)
+
+Donde se se observa que las variables que mas aportan al modelo son B12, B11, lat, lon y GCI. Las cuales fueron usadas para volver a entrenar el modelo y donde se obtuvo las siguientes métricas. 
+
+╔══════════════════════════╗
+║   Métricas del modelo    ║
+╠══════════════════════════╣
+║ R²   :    0.498        ║
+║ RMSE :    1.057        ║
+║ MAPE :    10.61 %     ║
+║ KGE  :    0.599        ║
+╚══════════════════════════╝
+
+El segundo modelo, que utiliza un subconjunto de variables, explica el 49.8 % de la variabilidad observada (R²=0.498) frente al 50.5 % del modelo completo, con un ligero incremento en el error medio (RMSE de 1.057 versus 1.049 unidades). A pesar de emplear menos predictores, el desvío porcentual medio disminuye marginalmente (MAPE de 10.61 % frente a 10.69 %), y la eficiencia global mejora (KGE de 0.599 frente a 0.573), lo que indica que, aunque sacrifica una fracción mínima de capacidad explicativa, ofrece un balance más favorable entre correlación y sesgo con un menor número de variables, lo que hace menos complejo el modelo. 
 
 ### 3.3. Predicción con imagen satelital
 
