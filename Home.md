@@ -49,6 +49,18 @@ La construcción del modelo se enfocó en maximizar la capacidad predictiva de l
 
 ### 2.5. Desarrollo de la aplicación en Streamlit
 
+Con el modelo final en mano, se desarrolló una aplicación web sencilla para que cualquier usuario —incluso sin conocimientos de programación— pueda aplicar el flujo completo. La metodología de implementación incluyó:
+
+- Página de carga de datos: permite subir archivos GeoTIFF o CSV con las bandas satelitales ya extraídas.
+
+- Página de parámetros: ofrece opciones para seleccionar el modelo (completo u optimizado) y ajustar umbrales de predicción si fuera necesario.
+
+- Cada vez que se suben datos, la app ejecuta automáticamente el preprocesamiento: georreferenciación, alineación de columnas y escalado de variables. Se implementó un sistema de almacenamiento en caché para evitar recálculos innecesarios al cargar los mismos datos varias veces.
+
+- Una vez preprocesados los datos, la app llama al modelo optimizado para generar predicciones de diversidad de estratos. Los resultados se muestran sobre un mapa interactivo, utilizando capas de calor que permiten identificar zonas con mayor o menor complejidad estructural. Esta visualización facilita la interpretación espacial de los resultados.
+
+- Se incluyó un botón de descarga que exporta las predicciones en formatos CSV o GeoTIFF, manteniendo la georreferenciación original. Todo el código fuente, junto con instrucciones detalladas de instalación y uso, se publicó en el repositorio de GitHub, permitiendo a otros investigadores clonar y extender la aplicación fácilmente (Kacic, Hirner, & Da Ponte, 2021).
+
 ## 3.Resultados
 
 
