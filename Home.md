@@ -5,7 +5,7 @@ Por: Daning Montaño
 
 Modulo: Herramientas para inteligencia artificial
 
-## Introducción
+## 1.Introducción
 
 El monitoreo de la vegetación es vital para comprender y manejar los servicios ecosistémicos, ya que la complejidad estructural del dosel regula procesos ecológicos claves, como el ciclo del carbono, la biodiversidad y la productividad primaria (Walter, Stovall, & Atkins, 2021). Las métricas avanzadas derivadas del lidar, como la entropía del dosel propuesta para la medición cuantitativa de la complejidad estructural a partir de nubes de puntos multiplataforma (Liu et al., 2022), también se han comprobado ser capaces de capturar las variaciones verticales en la diversidad de especies (Liu et al., 2022).
 
@@ -13,11 +13,32 @@ La misión Global Ecosystem Dynamics Investigation (GEDI) ofrece muestreos lidar
 
 Para escalar las métricas de GEDI a grandes áreas, el aprendizaje automático se ha convertido en la herramienta principal. Modelos de regresión de bosque aleatorio han permitido integrar grandes series temporales de imágenes satelitales para predecir variables estructurales de forma eficiente (Kacic et al., 2021), y enfoques de armonización con LVIS han alcanzado R² de 0.72 en diversidad de altura de follaje (Diaz-Kloch & Murray, 2024). Además, la combinación de GEDI, Sentinel-1/2 y datos de campo mediante aprendizaje automático ha mejorado la estimación de biomasa aérea en ecosistemas áridos y semiáridos (Hernández-Martínez et al., 2025).
 
-## Metodología
+## 2.Metodología
+
+### 2.1.Obtención de datos
+
+Para entender cómo está organizado el bosque en altura, se descargaron las “huellas” de GEDI, un sensor láser que mide directamente la altura y densidad de las hojas a lo largo de pequeños trazos de ~25 m (Tang & Armston, 2019). En lugar de hablar de “métricas complejas”, podemos pensar que cada huella nos cuenta cuántas hojas hay a diferentes alturas del dosel. De ese modo, obtenemos un perfil vertical que resume la composición y estructura de los bosques, información crítica para conocer la biodiversidad y la salud del bosque (Hirschmugl, Lippl, & Sobe, 2023).
+
+### 2.2. Extracción de variables satelitales complementarias
+
+Empleando los centroides de las huellas GEDI, se extrajeron valores de reflectancia de bandas ópticas de Sentinel-2, retrodispersión de radar de Sentinel-1 y parámetros de polarimetría de PALSAR-2. Este procedimiento sigue enfoques de fusión multisensor demostrados para modelar características estructurales de la vegetación a partir de datos GEDI (Kacic, Hirner, & Da Ponte, 2021).
+
+### 2.3.Análisis exploratorio (EDA)
+
+Para garantizar la calidad y coherencia del dataset, se realizó un análisis exploratorio en el que se:
+
+- Generaron estadísticas descriptivas (medias, rangos, desviaciones) de cada variable para detectar valores faltantes o atípicos.
+
+- Calculó la matriz de correlaciones mediante el coeficiente de Spearman, identificando predictores con fuerte relación no lineal con la diversidad de estratos.
+
+- Visualizaron distribuciones y posibles outliers mediante boxplots y gráficos de dispersión geoespaciales, asegurando que las tendencias observadas respondieran a patrones reales y no a errores de medición (Kacic et al., 2021).
+
+### 2.4.Entrenamiento y selección de modelos de aprendizaje automático
+
+### 2.5. Desarrollo de la aplicación en Streamlit
+
+## 3.Resultados
 
 
-## Resultados
-
-
-## Discusión
+## 4.Discusión
 
