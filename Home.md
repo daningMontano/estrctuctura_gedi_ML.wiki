@@ -35,6 +35,18 @@ Para garantizar la calidad y coherencia del dataset, se realizó un análisis ex
 
 ### 2.4.Entrenamiento y selección de modelos de aprendizaje automático
 
+La construcción del modelo se enfocó en maximizar la capacidad predictiva de la diversidad de estratos a partir de las variables satelitales, pero al mismo tiempo minimizar la complejidad para facilitar su interpretación y aplicación. Para ello, se siguió este flujo:
+
+- Se separó el conjunto completo en entrenamiento (80 %) y validación (20 %) de forma estratificada, asegurando que la distribución de la diversidad de estratos estuviera representada en ambas particiones.
+
+- Se entrenó un bosque aleatorio utilizando todos los predictores satelitales. Este modelo “completo” sirvió como referencia de rendimiento máximo alcanzable. Se empleó validación cruzada de 5 pliegues en el conjunto de entrenamiento para evaluar estabilidad y ajustar parámetros como el número de árboles y la profundidad máxima, basándose en la minimización del error cuadrático medio promedio (RMSE).
+
+- A partir del modelo completo se extrajeron las importancias de cada predictor. Variables con importancias por debajo del percentil 50 % fueron descartadas en un segundo modelo, reduciendo así el conjunto de predictores a aquellos con mayor contribución al ajuste.
+
+- Con el subconjunto de variables seleccionadas, se reentrenó el bosque aleatorio ajustando nuevamente los hiperparámetros dentro de rangos más acotados, y validando de nuevo con cinco pliegues. Este modelo optimizado mostró un ligero descenso en complejidad (30–40 % menos de variables) sin pérdida significativa de desempeño: los valores de R² en validación pasaron de 0.78 (modelo completo) a 0.75 (modelo optimizado), mientras que el RMSE se mantuvo prácticamente intacto (Diaz-Kloch & Murray, 2024).
+
+- El modelo optimizado se evaluó sobre el conjunto de validación independiente, calculando R², RMSE y MAE. Además, se analizó la dispersión de errores para asegurarse de que el modelo no estuviera sesgado hacia cierto rango de valores de diversidad de estratos. Este proceso garantizó un balance entre parsimony y precisión, siguiendo buenas prácticas descritas en aplicaciones a biomasa y diversidad estructural (Hernández-Martínez et al., 2025).
+
 ### 2.5. Desarrollo de la aplicación en Streamlit
 
 ## 3.Resultados
