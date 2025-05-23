@@ -2,3 +2,16 @@
 
 Por: Daning Montaño
 Modulo: Herramientas para inteligencia artificial
+
+## Introducción
+
+
+
+## Metodología
+
+
+## Resultados
+
+
+## Discusión
+
