@@ -1,0 +1,1 @@
+# Modelo de predicción de estratos forestales mediante imágenes satelitales y ML
