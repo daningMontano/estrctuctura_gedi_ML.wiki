@@ -70,10 +70,21 @@ Con el modelo final en mano, se desarrolló una aplicación web sencilla para qu
 
 ### 3.1. Análisis exploratorio
 
+El análisis de correlación muestra que no hay variables con una fuerte correlación positiva o negativa con las variables objetivo (N_estratos).
+![corplot](https://github.com/user-attachments/assets/ed3ec0ae-4cea-4462-93bb-629194c7c36c)
+
+
+![dispersion1](https://github.com/user-attachments/assets/0954ebc3-30dd-47fb-a4d2-8e55af9619ca)
+
+
+
+![dispersion2](https://github.com/user-attachments/assets/9c18aabe-4785-4de6-9efd-62a10a5439bc)
+
+
+
 ### 3.2. Rendimiento del modelo
 
 ### 3.3. Predicción con imagen satelital
-
 
 
 ## 4.Discusión
