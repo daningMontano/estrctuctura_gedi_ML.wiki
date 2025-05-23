@@ -61,6 +61,9 @@ Con el modelo final en mano, se desarrolló una aplicación web sencilla para qu
 
 - Se incluyó un botón de descarga que exporta las predicciones en formatos CSV o GeoTIFF, manteniendo la georreferenciación original. Todo el código fuente, junto con instrucciones detalladas de instalación y uso, se publicó en el repositorio de GitHub, permitiendo a otros investigadores clonar y extender la aplicación fácilmente (Kacic, Hirner, & Da Ponte, 2021).
 
+### 2.6. Diagrama de flujo
+
+
 ## 3.Resultados
 
 
