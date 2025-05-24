@@ -13,17 +13,37 @@ La misión Global Ecosystem Dynamics Investigation (GEDI) ofrece muestreos lidar
 
 Para escalar las métricas de GEDI a grandes áreas, el aprendizaje automático se ha convertido en la herramienta principal. Modelos de regresión de bosque aleatorio han permitido integrar grandes series temporales de imágenes satelitales para predecir variables estructurales de forma eficiente (Kacic et al., 2021), y enfoques de armonización con LVIS han alcanzado R² de 0.72 en diversidad de altura de follaje (Diaz-Kloch & Murray, 2024). Además, la combinación de GEDI, Sentinel-1/2 y datos de campo mediante aprendizaje automático ha mejorado la estimación de biomasa aérea en ecosistemas áridos y semiáridos (Hernández-Martínez et al., 2025).
 
-## 2.Metodología
+## 2.Marco teórico de librerías usadas
 
-### 2.1.Obtención de datos
+En el flujo de trabajo se emplean librerías clave de Python para el procesamiento de datos, el entrenamiento del modelo y la construcción de la interfaz. A continuación se describen las principales:
+
+- Pandas: Proporciona la estructura DataFrame para la manipulación eficiente de tablas, carga de CSVs, filtrado y agregación de datos satelitales y LiDAR (McKinney, 2010).
+
+- NumPy: Base para el cálculo numérico en Python, facilita el manejo de arreglos multidimensionales y operaciones algebraicas necesarias en el preprocesamiento de matrices de píxeles (Harris et al., 2020).
+
+- scikit-learn: Biblioteca de machine learning que implementa algoritmos de regresión y clasificación —entre ellos el Random Forest usado en este estudio, así como utilidades de validación cruzada y métricas de desempeño (Pedregosa et al., 2011).
+
+- MLflow: Plataforma para gestionar el ciclo de vida del aprendizaje automático: registro de experimentos, versionado de modelos y almacenamiento de métricas e hiperparámetros (Chen et al., 2020).
+
+- Rasterio: Especializada en lectura y escritura de rásteres geoespaciales (GeoTIFF); permite extraer bandas, metadatos de georreferenciación y escribir mapas de predicción (Gillies & Smith, 2013).
+
+- Streamlit: Framework ligero para desplegar aplicaciones web interactivas en Python sin necesidad de HTML/CSS; se usa para construir la interfaz de carga de datos, ejecución del modelo y visualización de resultados (Streamlit Inc., 2020).
+
+- folium: Genera mapas interactivos basados en Leaflet.js; en conjunto con Streamlit permite superponer las predicciones sobre mapas base de forma dinámica (Ko, 2018).
+
+- Matplotlib: Paquete para la generación de gráficos estáticos (diagramas de dispersión, mapas de calor de correlación) durante el análisis exploratorio (Hunter, 2007).
+
+- Seaborn: Extiende Matplotlib para crear visualizaciones estadísticas de forma más sencilla y estéticamente agradable, como heatmaps de correlación Spearman (Waskom, 2021).
+
+## 3.Descripción del dataset utilizado
 
 Para entender cómo está organizado el bosque en altura, se descargaron las “huellas” de GEDI, un sensor láser que mide directamente la altura y densidad de las hojas a lo largo de pequeños trazos de ~25 m (Tang & Armston, 2019). En lugar de hablar de “métricas complejas”, podemos pensar que cada huella nos cuenta cuántas hojas hay a diferentes alturas del dosel. De ese modo, obtenemos un perfil vertical que resume la composición y estructura de los bosques, información crítica para conocer la biodiversidad y la salud del bosque (Hirschmugl, Lippl, & Sobe, 2023).
 
-### 2.2. Extracción de variables satelitales complementarias
-
 Empleando los centroides de las huellas GEDI, se extrajeron valores de reflectancia de bandas ópticas de Sentinel-2, retrodispersión de radar de Sentinel-1 y parámetros de polarimetría de PALSAR-2. Este procedimiento sigue enfoques de fusión multisensor demostrados para modelar características estructurales de la vegetación a partir de datos GEDI (Kacic, Hirner, & Da Ponte, 2021).
 
-### 2.3.Análisis exploratorio (EDA)
+## 4. Pasos realizados
+
+### 4.1.Análisis exploratorio (EDA)
 
 Para garantizar la calidad y coherencia del dataset, se realizó un análisis exploratorio en el que se:
 
@@ -33,7 +53,7 @@ Para garantizar la calidad y coherencia del dataset, se realizó un análisis ex
 
 - Visualizaron distribuciones y posibles outliers mediante boxplots y gráficos de dispersión geoespaciales, asegurando que las tendencias observadas respondieran a patrones reales y no a errores de medición (Kacic et al., 2021).
 
-### 2.4.Entrenamiento y selección de modelos de aprendizaje automático
+### 4.2.Entrenamiento y selección de modelos de aprendizaje automático
 
 La construcción del modelo se enfocó en maximizar la capacidad predictiva de la diversidad de estratos a partir de las variables satelitales, pero al mismo tiempo minimizar la complejidad para facilitar su interpretación y aplicación. Para ello, se siguió este flujo:
 
@@ -47,7 +67,7 @@ La construcción del modelo se enfocó en maximizar la capacidad predictiva de l
 
 - El modelo optimizado se evaluó sobre el conjunto de validación independiente, calculando R², RMSE y MAE. Además, se analizó la dispersión de errores para asegurarse de que el modelo no estuviera sesgado hacia cierto rango de valores de diversidad de estratos. Este proceso garantizó un balance entre parsimony y precisión, siguiendo buenas prácticas descritas en aplicaciones a biomasa y diversidad estructural (Hernández-Martínez et al., 2025).
 
-### 2.5. Desarrollo de la aplicación en Streamlit
+### 4.3. Desarrollo de la aplicación en Streamlit
 
 Con el modelo final en mano, se desarrolló una aplicación web sencilla para que cualquier usuario —incluso sin conocimientos de programación— pueda aplicar el flujo completo. La metodología de implementación incluyó:
 
@@ -61,14 +81,14 @@ Con el modelo final en mano, se desarrolló una aplicación web sencilla para qu
 
 - Se incluyó un botón de descarga que exporta las predicciones en formatos CSV o GeoTIFF, manteniendo la georreferenciación original. Todo el código fuente, junto con instrucciones detalladas de instalación y uso, se publicó en el repositorio de GitHub, permitiendo a otros investigadores clonar y extender la aplicación fácilmente (Kacic, Hirner, & Da Ponte, 2021).
 
-### 2.6. Diagrama de flujo
+### 4.4. Diagrama de flujo
 
 ![ChatGPT Image 23 may 2025, 18_14_52](https://github.com/user-attachments/assets/bdd02cb6-658f-4327-aeef-d931210aac86)
 
 
-## 3.Resultados
+## 5.Descripción de los resultados
 
-### 3.1. Análisis exploratorio
+### 5.1. Análisis exploratorio
 
 El análisis de correlación muestra que no hay variables con una fuerte correlación positiva o negativa con las variables objetivo (N_efectivo_estratos). Con las variables que muestra una mayor correlación positiva son latitud y longitud, ambas con 0.35. Se muestra una mayor correlación negativa con la banda B11 y B12, con -0.39 y -0.41 respectivamente, estas últimas variables provenientes del satélite Sentinel 2. 
 
@@ -82,7 +102,7 @@ Una vez se elimino los valores detectados como atípicos/errores del sensor, se 
 
 ![dispersion2](https://github.com/user-attachments/assets/9c18aabe-4785-4de6-9efd-62a10a5439bc)
 
-### 3.2. Rendimiento del modelo
+### 5.2. Rendimiento del modelo
 
 El modelo Random Forest usando la base de datos filtrada y todas las variables tuvo el siguiente rendimiento. 
 
@@ -115,9 +135,6 @@ El segundo modelo, que utiliza un subconjunto de variables, explica el 49.8 % de
 Los predichos se agrupan aún más cerca de la línea identidad, evidenciando una correspondencia general mejorada. La recta de regresión, con pendiente más próxima a 1, indica que el sesgo de subestimar valores altos y sobreestimar los bajos se reduce. La concentración de puntos en el rango medio sigue siendo alta, lo que asegura coherencia en esas predicciones. Aunque persiste cierta dispersión en los extremos, el desempeño global muestra un ajuste más equilibrado.
 
 ![image](https://github.com/user-attachments/assets/9d922d20-6f2d-484a-b78e-5b4565cef50b)
-
-
-### 3.3. Predicción con imagen satelital
 
 
 ## 4.Discusión
