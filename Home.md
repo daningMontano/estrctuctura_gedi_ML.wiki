@@ -112,6 +112,8 @@ A continuación se muestra los resultados en las métricas de desempeño del seg
 
 El segundo modelo, que utiliza un subconjunto de variables, explica el 49.8 % de la variabilidad observada (R²=0.498) frente al 50.5 % del modelo completo, con un ligero incremento en el error medio (RMSE de 1.057 versus 1.049 unidades). A pesar de emplear menos predictores, el desvío porcentual medio disminuye marginalmente (MAPE de 10.61 % frente a 10.69 %), y la eficiencia global mejora (KGE de 0.599 frente a 0.573), lo que indica que, aunque sacrifica una fracción mínima de capacidad explicativa, ofrece un balance más favorable entre correlación y sesgo con un menor número de variables, lo que hace menos complejo el modelo.
 
+Los predichos se agrupan aún más cerca de la línea identidad, evidenciando una correspondencia general mejorada. La recta de regresión, con pendiente más próxima a 1, indica que el sesgo de subestimar valores altos y sobreestimar los bajos se reduce. La concentración de puntos en el rango medio sigue siendo alta, lo que asegura coherencia en esas predicciones. Aunque persiste cierta dispersión en los extremos, el desempeño global muestra un ajuste más equilibrado.
+
 ![image](https://github.com/user-attachments/assets/9d922d20-6f2d-484a-b78e-5b4565cef50b)
 
 
