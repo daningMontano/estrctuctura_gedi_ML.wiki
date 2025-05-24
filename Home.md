@@ -86,14 +86,11 @@ Una vez se elimino los valores detectados como atípicos/errores del sensor, se 
 
 El modelo Random Forest usando la base de datos filtrada y todas las variables tuvo el siguiente rendimiento. 
 
-╔══════════════════════════╗
-║   Métricas del modelo    ║
-╠══════════════════════════╣
-║ R²   :    0.505        ║
-║ RMSE :    1.049        ║
-║ MAPE :    10.69 %     ║
-║ KGE  :    0.573        ║
-╚══════════════════════════╝
+
+- R²   :    0.505   
+- RMSE :    1.049   
+- MAPE :    10.69 %     
+- KGE  :    0.573       
 
 El modelo explica el 50.5 % de la variabilidad observada (R²=0.505) con un error medio de 1.049 unidades (RMSE), mientras que sus predicciones se desvían en promedio un 10.69 % respecto al valor real (MAPE). Su eficiencia global, evaluada mediante el índice Kling–Gupta (KGE=0.573), indica una correlación sólida y un sesgo controlado, reflejando un desempeño moderado–bueno. Además se obtuvo la importancia de cada variable dentro del modelo 
 
@@ -101,16 +98,22 @@ El modelo explica el 50.5 % de la variabilidad observada (R²=0.505) con un erro
 
 Donde se se observa que las variables que mas aportan al modelo son B12, B11, lat, lon y GCI. Las cuales fueron usadas para volver a entrenar el modelo y donde se obtuvo las siguientes métricas. 
 
-╔══════════════════════════╗
-║   Métricas del modelo    ║
-╠══════════════════════════╣
-║ R²   :    0.498        ║
-║ RMSE :    1.057        ║
-║ MAPE :    10.61 %     ║
-║ KGE  :    0.599        ║
-╚══════════════════════════╝
+Al observar los valores predichos vs. observados se aprecia que la nube de puntos se agrupa alrededor de la línea identidad, lo que evidencia una capacidad predictiva razonable. Sin embargo, la línea de regresión presenta una pendiente menor que 1 y queda sistemáticamente por debajo de la diagonal, indicando que el modelo tiende a subestimar los valores más altos y sobreestimar los más bajos. La mayor concentración de puntos en la zona intermedia refleja que las predicciones son más coherentes en ese rango, mientras que en los extremos la dispersión crece. En conjunto, el modelo captura la tendencia general pero exhibe un sesgo de regresión hacia la media.
 
-El segundo modelo, que utiliza un subconjunto de variables, explica el 49.8 % de la variabilidad observada (R²=0.498) frente al 50.5 % del modelo completo, con un ligero incremento en el error medio (RMSE de 1.057 versus 1.049 unidades). A pesar de emplear menos predictores, el desvío porcentual medio disminuye marginalmente (MAPE de 10.61 % frente a 10.69 %), y la eficiencia global mejora (KGE de 0.599 frente a 0.573), lo que indica que, aunque sacrifica una fracción mínima de capacidad explicativa, ofrece un balance más favorable entre correlación y sesgo con un menor número de variables, lo que hace menos complejo el modelo. 
+![image](https://github.com/user-attachments/assets/538f2553-ec0d-4d77-8acc-9a7dd0dcdb7a)
+
+A continuación se muestra los resultados en las métricas de desempeño del segundo modelo Random forest entrenado con las variables seleccionadas. 
+
+- R²   :    0.498       
+- RMSE :    1.057       
+- MAPE :    10.61 %     
+- KGE  :    0.599       
+
+
+El segundo modelo, que utiliza un subconjunto de variables, explica el 49.8 % de la variabilidad observada (R²=0.498) frente al 50.5 % del modelo completo, con un ligero incremento en el error medio (RMSE de 1.057 versus 1.049 unidades). A pesar de emplear menos predictores, el desvío porcentual medio disminuye marginalmente (MAPE de 10.61 % frente a 10.69 %), y la eficiencia global mejora (KGE de 0.599 frente a 0.573), lo que indica que, aunque sacrifica una fracción mínima de capacidad explicativa, ofrece un balance más favorable entre correlación y sesgo con un menor número de variables, lo que hace menos complejo el modelo.
+
+![image](https://github.com/user-attachments/assets/9d922d20-6f2d-484a-b78e-5b4565cef50b)
+
 
 ### 3.3. Predicción con imagen satelital
 
