@@ -137,5 +137,44 @@ Los predichos se agrupan aún más cerca de la línea identidad, evidenciando un
 ![image](https://github.com/user-attachments/assets/9d922d20-6f2d-484a-b78e-5b4565cef50b)
 
 
-## 4.Discusión
+## 6.Conclusión
 
+
+El estudio demuestra que la integración de datos lidar de GEDI con variables multisensor (Sentinel-1, Sentinel-2 y PALSAR-2) permite capturar de manera robusta la complejidad vertical del dosel y su relación con indicadores clave de biodiversidad y ciclo de carbono. El análisis exploratorio reveló que las variables seleccionadas aportan información complementaria, mientras que el uso de modelos de Random Forest, tanto en su versión completa como optimizada, mostró un desempeño predictivo aceptable, con un balance favorable entre parsimonia y precisión. La ligera reducción en la capacidad explicativa al aplicar selección de variables se vio compensada por una mejora en la eficiencia global del modelo (KGE), lo que confirma que un conjunto más reducido pero informativo de predictores puede ser suficiente para obtener estimaciones confiables.
+
+La implementación de la aplicación en Streamlit cierra el ciclo de investigación al proporcionar una herramienta accesible para usuarios no especializados: permite cargar fácilmente capas satelitales, ejecutar el modelo entrenado y visualizar y descargar los resultados georreferenciados. Este componente interactivo no solo facilita la reproducibilidad, sino que también sienta las bases para futuras extensiones, como la incorporación de validación espacial avanzada o la exploración de otros algoritmos de ensamblado. En conjunto, la metodología propuesta ofrece un flujo de trabajo modular y escalable para el monitoreo de la estructura del dosel en diferentes ecosistemas forestales.
+
+## 7.Referencias 
+
+
+Chen, A., Chow, E., Davidson, A., D’Cunha, A., Ghodsi, A., Hong, S. A., … Zham, R. (2020). Developments in MLflow: A system to accelerate the machine learning lifecycle. ACM.
+
+Diaz-Kloch, N., & Murray, D. L. (2024). Harmonizing GEDI and LVIS data for accurate and large-scale mapping of foliage height diversity. Canadian Journal of Remote Sensing, 50(1), 2341762. https://doi.org/10.1080/07038992.2024.2341762
+
+Gillies, S., & Smith, A. (2013). Rasterio: Geospatial raster I/O and warping library for Python [Software]. https://github.com/mapbox/rasterio
+
+Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., … Oliphant, T. E. (2020). Array programming with NumPy. Nature, 585(7825), 357–362. https://doi.org/10.1038/s41586-020-2649-2
+
+Hernández-Martínez, L. A., Dupuy-Rada, J. M., Medel-Narváez, A., Portillo-Quintero, C., & Hernández-Stefanoni, J. L. (2025). Improving aboveground biomass density mapping of arid and semi-arid vegetation by combining GEDI LiDAR, Sentinel-1/2 imagery and field data. Science of Remote Sensing, 11, 100204. https://doi.org/10.1016/j.srs.2025.100204
+
+Hirschmugl, M., Lippl, F., & Sobe, C. (2023). Assessing the vertical structure of forests using airborne and spaceborne LiDAR data in the Austrian Alps. Remote Sensing, 15(3), 664. https://doi.org/10.3390/rs15030664
+
+Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science & Engineering, 9(3), 90–95. https://doi.org/10.1109/MCSE.2007.55
+
+Kacic, P., Hirner, A., & Da Ponte, E. F. (2021). Fusing Sentinel-1 and -2 to model GEDI-derived vegetation structure characteristics in GEE for the Paraguayan Chaco. Remote Sensing, 13, 5105. https://doi.org/10.3390/rs13245105
+
+Ko, J. (2018). folium: Python data. Leaflet.js maps for Python [Software]. https://github.com/python-visualization/folium
+
+Liu, X., Ma, Q., Wu, X., Hu, T., Liu, Z., Liu, L., Guo, Q., & Su, Y. (2022). A novel entropy-based method to quantify forest canopy structural complexity from multiplatform LiDAR point clouds. Remote Sensing of Environment, 282, 113280. https://doi.org/10.1016/j.rse.2022.113280
+
+McKinney, W. (2010). Data structures for statistical computing in Python. In S. van der Walt & J. Millman (Eds.), Proceedings of the 9th Python in Science Conference (pp. 51–56).
+
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., … Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.
+
+Streamlit Inc. (2020). Streamlit documentation [Software]. https://docs.streamlit.io
+
+Tang, H., & Armston, J. (2019). Algorithm Theoretical Basis Document for GEDI L2B Footprint Canopy Cover and Vertical Profile Metrics (Version 1.0). NASA.
+
+Walter, J. A., Stovall, A. E. L., & Atkins, J. W. (2021). Vegetation structural complexity and biodiversity in the Great Smoky Mountains. Ecosphere, 12(3), e03390. https://doi.org/10.1002/ecs2.3390
+
+Waskom, M. (2021). seaborn: Statistical data visualization. Journal of Open Source Software, 6(60), 3021. https://doi.org/10.21105/joss.03021
